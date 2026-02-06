@@ -6,14 +6,14 @@ function App() {
   const [btnStyle, setBtnStyle] = useState({})
 
   const runAway = () => {
-    // Simple: random position between 100 and (viewport - 200)
-    const x = 100 + Math.random() * (window.innerWidth - 300)
-    const y = 100 + Math.random() * (window.innerHeight - 200)
+    // Use percentage-based positioning - always safe
+    const x = 10 + Math.random() * 70  // 10% to 80% of screen width
+    const y = 10 + Math.random() * 70  // 10% to 80% of screen height
     
     setBtnStyle({
       position: 'fixed',
-      left: x,
-      top: y,
+      left: `${x}%`,
+      top: `${y}%`,
     })
   }
 
@@ -63,6 +63,7 @@ function App() {
             className="no-btn" 
             style={btnStyle}
             onMouseEnter={runAway}
+            onMouseMove={runAway}
             onTouchStart={(e) => { e.preventDefault(); runAway(); }}
           >
             No 😅

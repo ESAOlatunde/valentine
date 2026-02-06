@@ -253,7 +253,7 @@ button:active {
   color: white;
   z-index: 9999;
   box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
-  transition: left 0.15s ease-out, top 0.15s ease-out;
+  transition: none;
 }
 
 .no-btn:hover {
