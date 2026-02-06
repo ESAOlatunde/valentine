@@ -1,0 +1,261 @@
+/* Import romantic Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ffdde1);
+  background-size: 200% 200%;
+  animation: gradientMove 8s ease infinite;
+  padding: 20px;
+  position: relative;
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Floating Hearts Background */
+.hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.6;
+  animation: floatUp 8s ease-in-out infinite;
+}
+
+.floating-heart:nth-child(1) { left: 5%; animation-delay: 0s; font-size: 20px; }
+.floating-heart:nth-child(2) { left: 12%; animation-delay: 1s; font-size: 28px; }
+.floating-heart:nth-child(3) { left: 20%; animation-delay: 2s; font-size: 22px; }
+.floating-heart:nth-child(4) { left: 28%; animation-delay: 0.5s; font-size: 26px; }
+.floating-heart:nth-child(5) { left: 36%; animation-delay: 3s; font-size: 20px; }
+.floating-heart:nth-child(6) { left: 44%; animation-delay: 1.5s; font-size: 24px; }
+.floating-heart:nth-child(7) { left: 52%; animation-delay: 2.5s; font-size: 28px; }
+.floating-heart:nth-child(8) { left: 60%; animation-delay: 0.8s; font-size: 22px; }
+.floating-heart:nth-child(9) { left: 68%; animation-delay: 3.5s; font-size: 26px; }
+.floating-heart:nth-child(10) { left: 76%; animation-delay: 1.2s; font-size: 20px; }
+.floating-heart:nth-child(11) { left: 84%; animation-delay: 4s; font-size: 24px; }
+.floating-heart:nth-child(12) { left: 92%; animation-delay: 2.2s; font-size: 22px; }
+.floating-heart:nth-child(13) { left: 8%; animation-delay: 4.5s; font-size: 26px; }
+.floating-heart:nth-child(14) { left: 50%; animation-delay: 5s; font-size: 24px; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) rotate(720deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 28px;
+  box-shadow: 
+    0 25px 80px rgba(233, 30, 99, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.8);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  animation: cardEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card.celebration {
+  animation: celebrationEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes celebrationEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+  50% {
+    transform: scale(1.05) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Photo with glow */
+.photo-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.photo-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: linear-gradient(135deg, #ff6b9d, #ee9ca7, #ffdde1, #ff6b9d);
+  background-size: 300% 300%;
+  border-radius: 20px;
+  z-index: -1;
+  animation: glowPulse 3s ease-in-out infinite;
+  filter: blur(8px);
+  opacity: 0.7;
+}
+
+@keyframes glowPulse {
+  0%, 100% { 
+    background-position: 0% 50%;
+    opacity: 0.5;
+  }
+  50% { 
+    background-position: 100% 50%;
+    opacity: 0.8;
+  }
+}
+
+.card img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Romantic heading */
+.romantic-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #e91e63;
+  margin: 20px 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.card p {
+  font-family: 'Quicksand', sans-serif;
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+/* Bouncing celebration text */
+.bounce {
+  font-family: 'Dancing Script', cursive;
+  font-size: 36px;
+  color: #e91e63;
+  margin: 20px 0;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: 'Quicksand', sans-serif;
+  padding: 16px 32px;
+  font-size: 17px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Pulsing Yes Button */
+.yes-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+  animation: yesPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes yesPulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 6px 30px rgba(34, 197, 94, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+.yes-btn:hover {
+  animation: heartbeat 1.2s ease-in-out infinite;
+  box-shadow: 0 8px 35px rgba(34, 197, 94, 0.5);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1.05); }
+  25% { transform: scale(1.15); }
+  35% { transform: scale(1.05); }
+  45% { transform: scale(1.2); }
+  55% { transform: scale(1.05); }
+}
+
+/* No Button */
+.no-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  z-index: 9999;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+  transition: left 0.15s ease-out, top 0.15s ease-out;
+}
+
+.no-btn:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
